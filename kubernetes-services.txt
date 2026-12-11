@@ -1,0 +1,4 @@
+NAME         TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+backend      LoadBalancer   10.96.197.39   <pending>     80:32412/TCP   4m56s
+frontend     LoadBalancer   10.96.33.97    <pending>     80:31119/TCP   4m23s
+kubernetes   ClusterIP      10.96.0.1      <none>        443/TCP        9m15s
