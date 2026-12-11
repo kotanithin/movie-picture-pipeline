@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: backend
-          image: 846890850834.dkr.ecr.us-east-1.amazonaws.com/backend:latest
+          image: 846890850834.dkr.ecr.us-east-1.amazonaws.com/backend:permission-test
           ports:
             - containerPort: 5000
