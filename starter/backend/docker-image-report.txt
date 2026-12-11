@@ -1,0 +1,9 @@
+REPOSITORY                                              TAG                  DIGEST                                                                    IMAGE ID       CREATED             SIZE
+846890850834.dkr.ecr.us-east-1.amazonaws.com/frontend   permission-test      sha256:bbf87f04fb92a5912a3b1ff15ea56b26b80c958404de2ca90ae0241588a9877c   af791d96b043   About an hour ago   850MB
+mp-frontend                                             latest               <none>                                                                    af791d96b043   About an hour ago   850MB
+<none>                                                  <none>               <none>                                                                    d8d5c85198c8   About an hour ago   850MB
+846890850834.dkr.ecr.us-east-1.amazonaws.com/backend    permission-test      sha256:7a871fd59ab85849a3ea31a3256f1ac143785e63899492825cf5fa7254e6b014   cd612ddc62a9   2 hours ago         419MB
+mp-backend                                              latest               <none>                                                                    cd612ddc62a9   2 hours ago         419MB
+<none>                                                  <none>               <none>                                                                    fde3fd266167   2 hours ago         850MB
+public.ecr.aws/docker/library/python                    3.10-alpine          sha256:8ca9f9d0f4df2af674092e7e9d79ce7985e783cecfe070f8ea850801b6520bf7   c2407e76d7c9   2 months ago        58.2MB
+public.ecr.aws/docker/library/node                      18.14.2-alpine3.17   sha256:f8a51c36b0be7434bbf867d4a08decf0100e656203d893b9b0f8b1fe9e40daea   9423415aa47a   3 years ago         175MB
