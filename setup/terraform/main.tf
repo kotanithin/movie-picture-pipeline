@@ -144,6 +144,11 @@ resource "aws_eks_cluster" "main" {
   name     = "cluster"
   version  = var.k8s_version
   role_arn = aws_iam_role.eks_cluster.arn
+
+  access_config {
+    authentication_mode                         = "API_AND_CONFIG_MAP"
+    bootstrap_cluster_creator_admin_permissions = true
+  }
   vpc_config {
     subnet_ids              = [aws_subnet.private_subnet.id, aws_subnet.public_subnet.id]
     endpoint_public_access  = var.enable_private == true ? false : true
@@ -321,7 +326,59 @@ resource "aws_iam_user" "github_action_user" {
 data "aws_iam_policy_document" "github_policy" {
   statement {
     effect    = "Allow"
-    actions   = ["ecr:*", "eks:*", "ec2:*"]
+    actions   = ["ecr:GetAuthorizationToken"]
     resources = ["*"]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:CompleteLayerUpload",
+      "ecr:InitiateLayerUpload",
+      "ecr:PutImage",
+      "ecr:UploadLayerPart"
+    ]
+    resources = [
+      "arn:aws:ecr:us-east-1:846890850834:repository/frontend",
+      "arn:aws:ecr:us-east-1:846890850834:repository/backend"
+    ]
+  }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["eks:DescribeCluster"]
+    resources = ["arn:aws:eks:us-east-1:846890850834:cluster/cluster"]
+  }
+}
+
+resource "aws_iam_policy" "github_actions" {
+  name   = "github-actions-deployment-policy"
+  policy = data.aws_iam_policy_document.github_policy.json
+}
+
+resource "aws_iam_user_policy_attachment" "github_actions" {
+  user       = aws_iam_user.github_action_user.name
+  policy_arn = aws_iam_policy.github_actions.arn
+}
+
+
+# GitHub Actions deployment access
+resource "aws_eks_access_entry" "github_actions" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = aws_iam_user.github_action_user.arn
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "github_actions" {
+  depends_on = [aws_eks_access_entry.github_actions]
+
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = aws_iam_user.github_action_user.arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
+
+  access_scope {
+    type       = "namespace"
+    namespaces = ["default"]
   }
 }
